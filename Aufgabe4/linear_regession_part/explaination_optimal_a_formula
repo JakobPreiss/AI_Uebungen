@@ -1,0 +1,233 @@
+Die Formel entsteht aus dem Ziel der **linearen Regression**: Wir suchen die Gerade
+
+[
+y = \alpha x + \beta
+]
+
+die die Datenpunkte möglichst gut beschreibt.
+
+Dabei bedeutet „möglichst gut“ normalerweise: **Die Summe der quadrierten Fehler soll minimal sein** (Methode der kleinsten Quadrate, *least squares*).
+
+---
+
+## 1. Was ist der Fehler?
+
+Für jeden Datenpunkt ((x_i,y_i)) sagt die Gerade einen Wert voraus:
+
+[
+\hat y_i = \alpha x_i + \beta
+]
+
+Der Fehler (Residuum) ist:
+
+[
+e_i = y_i-\hat y_i
+]
+
+also
+
+[
+e_i = y_i-(\alpha x_i+\beta)
+]
+
+Da positive und negative Fehler sich sonst gegenseitig aufheben würden, quadrieren wir sie:
+
+[
+e_i^2
+]
+
+Die gesamte Fehlerfunktion ist:
+
+[
+S(\alpha,\beta)
+===============
+
+\sum_{i=1}^n
+(y_i-\alpha x_i-\beta)^2
+]
+
+Diese Größe wollen wir minimieren.
+
+---
+
+## 2. Warum Ableiten?
+
+Wir suchen die Werte von (\alpha) und (\beta), bei denen (S) minimal wird.
+
+Wie bei Optimierungsproblemen üblich:
+
+[
+\frac{\partial S}{\partial \alpha}=0
+\qquad
+\frac{\partial S}{\partial \beta}=0
+]
+
+---
+
+## 3. Ableitung nach (\beta)
+
+Man erhält:
+
+[
+\sum_{i=1}^n
+(y_i-\alpha x_i-\beta)=0
+]
+
+Umformen:
+
+[
+n\beta
+======
+
+## \sum y_i
+
+\alpha\sum x_i
+]
+
+also
+
+[
+\beta
+=====
+
+## \bar y
+
+\alpha \bar x
+]
+
+Das bedeutet:
+
+> Die optimale Regressionsgerade geht immer durch den Schwerpunkt der Daten
+> ((\bar x,\bar y)).
+
+---
+
+## 4. Einsetzen in die Fehlerfunktion
+
+Jetzt ersetzen wir
+
+[
+\beta=\bar y-\alpha\bar x
+]
+
+Dann wird:
+
+[
+\hat y_i
+========
+
+\alpha x_i+\bar y-\alpha\bar x
+]
+
+also
+
+[
+\hat y_i
+========
+
+\bar y
++
+\alpha(x_i-\bar x)
+]
+
+Nun hängt nur noch (\alpha) von der Optimierung ab.
+
+---
+
+## 5. Ableitung nach der Steigung
+
+Jetzt minimieren wir nur noch bezüglich (\alpha).
+
+Nach Ausmultiplizieren und Ableiten erhält man:
+
+[
+\sum
+(x_i-\bar x)
+(y_i-\bar y)
+============
+
+\alpha
+\sum
+(x_i-\bar x)^2
+]
+
+und damit
+
+[
+\hat\alpha
+==========
+
+\frac{
+\sum
+(x_i-\bar x)(y_i-\bar y)
+}
+{
+\sum
+(x_i-\bar x)^2
+}
+]
+
+Das ist genau deine Formel.
+
+---
+
+## 6. Intuitive Bedeutung der Formel
+
+Die Formel ist kein Zufall — sie hat eine klare Bedeutung.
+
+Der Zähler
+
+[
+\sum
+(x_i-\bar x)(y_i-\bar y)
+]
+
+misst, **wie stark (x) und (y) gemeinsam schwanken** (Kovarianz-Idee):
+
+* positiv → große (x) gehen mit großen (y) einher
+* negativ → große (x) gehen mit kleinen (y) einher
+
+Der Nenner
+
+[
+\sum
+(x_i-\bar x)^2
+]
+
+misst die **Streuung von (x)**.
+
+Die Steigung ist also:
+
+[
+\text{Steigung}
+===============
+
+\frac{\text{gemeinsame Änderung von }x,y}
+{\text{Änderung von }x}
+]
+
+oder kurz:
+
+[
+\hat\alpha
+==========
+
+\frac{\text{Kovarianz}(x,y)}
+{\text{Varianz}(x)}
+]
+
+Das erklärt auch die Intuition:
+
+* starke gemeinsame Änderung ⇒ große Steigung
+* kaum Zusammenhang ⇒ Steigung nahe 0
+* große Streuung in (x) relativiert die Steigung
+
+---
+
+Hier sieht man die zugrunde liegende Geradenform und die Steigungsidee:
+
+genui{"math_block_widget_always_prefetch_v4":{"content":"y=\alpha x+\beta"}}
+
+Kurz gesagt:
+
+> Die Formel entsteht, weil man die Gerade sucht, die die **quadratischen Vorhersagefehler minimiert**. Durch Ableiten der Fehlerfunktion erhält man genau diesen Ausdruck für die optimale Steigung.
